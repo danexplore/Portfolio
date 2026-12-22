@@ -15,7 +15,7 @@ export const site = {
     "Analista de Dados e BI em Brasília. Centralizo dados de marketing, vendas e operação, crio dashboards e transformo indicadores em decisões. SQL, Python, Power BI, ETL e Marketing API.",
   about: [
     "Trabalho com dados de ponta a ponta: junto o que está espalhado em CRM, anúncios, financeiro e planilhas, organizo em um modelo confiável e entrego dashboards que respondem às perguntas do negócio. Na ecosys AUTO, estruturei o Data Warehouse, os KPIs das reuniões executivas, o funil de vendas e o painel que mostrava quais campanhas geravam vendas.",
-    "Também sou desenvolvedor, e isso muda o resultado: quando falta uma integração, eu construo. Na Octalab, conectei a Marketing API, o WhatsApp e o Instagram a um produto SaaS. O número certo chega sozinho ao painel, sem depender de alguém copiar e colar.",
+    "Também sou desenvolvedor, e isso muda o resultado: quando falta uma integração, eu construo. Na TRUST, desenvolvo CRM, campanhas por WhatsApp e um agente de IA que faz o primeiro atendimento. Na Octalab, conectei a Marketing API, o WhatsApp e o Instagram a um produto SaaS.",
   ],
   facts: [
     { value: 2, suffix: "+", label: "anos em dados" },

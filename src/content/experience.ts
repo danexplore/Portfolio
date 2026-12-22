@@ -14,11 +14,13 @@ export const experiences: Experience[] = [
     period: "nov 2026 · atual",
     current: true,
     bullets: [
-      "Construo indicadores e relatórios gerenciais em SQL para um cliente do terceiro setor, com comparação entre períodos e visão por perfil de acesso.",
-      "Desenvolvo e integro sistemas de CRM, atendimento e comunicação por WhatsApp.",
-      "Automatizo rotinas de relacionamento e acompanho o funil de cada jornada.",
+      "Desenvolvi o CRM de um cliente do terceiro setor a partir de uma base existente: migração de tecnologia, novos canais de atendimento, integrações, permissões e segurança.",
+      "Criei e coloquei em produção um agente de IA que faz o primeiro atendimento no WhatsApp, consulta sistemas, resolve o que pode e passa para a equipe o que precisa de uma pessoa.",
+      "Cuido da operação do agente: configuração, roteiro, testes simulados, análise de conversas, controle de custo e correções contínuas.",
+      "Configuro e realizo disparos e campanhas por WhatsApp, com listas, modelos de mensagem, descadastro e acompanhamento de funil e custo.",
+      "Construo indicadores e relatórios gerenciais em SQL: atendimento, NPS, qualidade das conversas e gastos com IA, com comparação entre períodos.",
     ],
-    stack: ["SQL", "PostgreSQL", "TypeScript", "React", "Node.js"],
+    stack: ["SQL", "PostgreSQL", "TypeScript", "React", "Node.js", "LLMs", "WhatsApp Cloud API"],
   },
   {
     company: "Octalab",

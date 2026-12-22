@@ -14,11 +14,11 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Marketing e CRM",
-    skills: ["Marketing API (Meta Ads)", "Campanhas e UTMs", "Kommo CRM", "WhatsApp Cloud API", "Instagram API", "Pipefy", "Jira"],
+    skills: ["Marketing API (Meta Ads)", "Campanhas e UTMs", "Kommo CRM", "Disparos por WhatsApp", "WhatsApp Cloud API", "Instagram API", "Pipefy", "Jira"],
   },
   {
     title: "IA e agentes",
-    skills: ["LLMs", "Claude Code", "Codex", "MCP", "Embeddings e NLP", "Whisper", "Lovable", "v0.dev"],
+    skills: ["Agentes de atendimento", "LLMs", "Claude Code", "Codex", "MCP", "Embeddings e NLP", "Whisper", "Lovable", "v0.dev"],
   },
   {
     title: "APIs e integrações",
