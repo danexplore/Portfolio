@@ -7,7 +7,7 @@ import {
 } from "./metrics.ts"
 
 const row = (month, over = {}) => ({
-  month, region: "Sul", channel: "google", campaign: "A",
+  month, region: "Sul", channel: "meta", campaign: "A",
   spend: 100, leads: 10, qualified: 5, opportunities: 3, sales: 1, attendees: 0, ...over,
 })
 const all = { months: 12, region: "todas", channel: "todos" }
@@ -24,13 +24,13 @@ test("base determinística cobre 24 meses", () => {
   const { spend, leads, qualified, opportunities, sales, attendees } = totals(facts)
   assert.deepEqual(
     { spend, leads, qualified, opportunities, sales, attendees },
-    { spend: 4191549, leads: 40704, qualified: 13461, opportunities: 4815, sales: 1231, attendees: 5184 },
+    { spend: 3615928, leads: 48315, qualified: 13922, opportunities: 4628, sales: 1156, attendees: 5184 },
   )
 })
 
 test("soma respeita período, regional e canal", () => {
-  const sample = [row("2026-01"), row("2026-02", { region: "Nordeste", spend: 50 }), row("2026-03", { channel: "meta", spend: 7 }), row("2026-04")]
-  const filters = { months: 3, region: "Sul", channel: "google" }
+  const sample = [row("2026-01"), row("2026-02", { region: "Nordeste", spend: 50 }), row("2026-03", { channel: "email", spend: 7 }), row("2026-04")]
+  const filters = { months: 3, region: "Sul", channel: "meta" }
   assert.equal(summarize(sample, filters).current.spend, 100) // só 2026-04
   assert.equal(summarize(sample, { ...filters, region: "todas", channel: "todos" }).current.spend, 157)
 })
@@ -123,18 +123,16 @@ test("de 2 a 4 insights, sem repetição, em todo recorte com dados", () => {
   }
 })
 
-test("regra de eficiência compara canais e regra de custo acusa a alta", () => {
-  const eventless = (month, channel, over) => row(month, { channel, campaign: channel, ...over })
-  const sample = ["2026-01", "2026-02", "2026-03"].map(month => eventless(month, "google", { spend: 1000, leads: 100, sales: 10 }))
-    .concat(["2026-01", "2026-02", "2026-03"].map(month => eventless(month, "meta", { spend: 3000, leads: 100, sales: 5 })))
-    .concat(["2026-04", "2026-05", "2026-06"].map(month => eventless(month, "google", { spend: 1000, leads: 100, sales: 10 })))
-    .concat(["2026-04", "2026-05", "2026-06"].map(month => eventless(month, "meta", { spend: 6000, leads: 100, sales: 5 })))
+test("eficiência compara campanhas da Meta e a regra de custo acusa a alta", () => {
+  const sample = ["2026-01", "2026-02", "2026-03"].map(month => row(month, { spend: 1000, leads: 100, sales: 10 }))
+    .concat(["2026-01", "2026-02", "2026-03"].map(month => row(month, { campaign: "B", spend: 3000, leads: 100, sales: 5 })))
+    .concat(["2026-04", "2026-05", "2026-06"].map(month => row(month, { spend: 1000, leads: 100, sales: 10 })))
+    .concat(["2026-04", "2026-05", "2026-06"].map(month => row(month, { campaign: "B", spend: 6000, leads: 100, sales: 5 })))
   const list = insights(sample, { months: 3, region: "todas", channel: "todos" })
-  const efficiency = list.find(item => item.id === "eficiencia")
-  assert.match(efficiency.title, /^Uma venda pelo Meta Ads custa \d+,\d× a do Google Ads$/)
+  assert.equal(list.find(item => item.id === "eficiencia").title, "Uma venda por “B” custa 12,0× a de “A”")
   const cost = list.find(item => item.id === "custo")
   assert.equal(cost.tone, "atencao")
-  assert.match(cost.title, /Meta Ads subiu 100,0%/)
+  assert.match(cost.title, /“B” subiu 100,0%/)
 })
 
 test("a base tem diferenças para os insights acharem", () => {
@@ -159,14 +157,15 @@ test("Eventos: mês sem evento é zero, e o período anterior não some", () => 
   assert.equal(summarize(covered, { months: 3, region: "todas", channel: "eventos" }).previous.spend, 0)
 })
 
-test("pior canal com poucas vendas e muito gasto não fica escondido", () => {
+test("campanha com poucas vendas e muito gasto não fica escondida, nem é citada duas vezes", () => {
   const sample = ["2026-01", "2026-02", "2026-03"].flatMap(month => [
-    row(month, { channel: "google", spend: 1000, sales: 5 }),
-    row(month, { channel: "eventos", spend: 3000, sales: 3 }),
-    row(month, { channel: "meta", spend: 6000, sales: 1 }),
+    row(month, { campaign: "A", spend: 1000, sales: 5 }),
+    row(month, { campaign: "B", spend: 3000, sales: 3 }),
+    row(month, { campaign: "C", spend: 6000, sales: 1 }),
   ])
   const list = insights(sample, { months: 3, region: "todas", channel: "todos" })
-  assert.match(list.find(item => item.id === "eficiencia").title, /^Uma venda pelo Meta Ads custa 30,0× a do Google Ads$/)
+  assert.equal(list.find(item => item.id === "eficiencia").title, "Uma venda por “C” custa 30,0× a de “A”")
+  assert.doesNotMatch(list.find(item => item.id === "campanha")?.title ?? "", /“C”/)
 })
 
 test("sem evidência não há recomendação: Eventos no custo, ruído na regional e no funil", () => {
@@ -187,4 +186,17 @@ test("sem evidência não há recomendação: Eventos no custo, ruído na region
 
 test("a leitura regional aparece no recorte padrão", () => {
   assert.ok(insights(facts, all).some(item => item.id === "regional"))
+})
+
+test("três canais, sete campanhas na Meta, três eventos e duas de e-mail", () => {
+  assert.deepEqual(CHANNELS, ["meta", "eventos", "email"])
+  const count = channel => new Set(facts.filter(fact => fact.channel === channel).map(fact => fact.campaign)).size
+  assert.deepEqual(CHANNELS.map(count), [7, 3, 2])
+})
+
+test("a história dos dados se mantém: custo por lead cai no geral e no Nordeste converte menos", () => {
+  const { current, previous } = summarize(facts, all)
+  assert.ok(current.cpl < previous.cpl)
+  const rates = REGIONS.map(region => [region, summarize(facts, { ...all, region }).current.conversion])
+  assert.equal(rates.sort((a, b) => a[1] - b[1])[0][0], "Nordeste")
 })

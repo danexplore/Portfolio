@@ -1,5 +1,5 @@
 export type Region = "Sudeste" | "Sul" | "Centro-Oeste" | "Nordeste"
-export type Channel = "google" | "linkedin" | "meta" | "eventos" | "email"
+export type Channel = "meta" | "eventos" | "email"
 
 export type Filters = {
   months: 3 | 6 | 12

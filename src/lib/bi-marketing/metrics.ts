@@ -2,10 +2,8 @@
 import type { Channel, Fact, Filters, Insight, Region, Summary, Totals } from "./types"
 
 export const REGIONS: Region[] = ["Sudeste", "Sul", "Centro-Oeste", "Nordeste"]
-export const CHANNELS: Channel[] = ["google", "linkedin", "meta", "eventos", "email"]
+export const CHANNELS: Channel[] = ["meta", "eventos", "email"]
 export const CHANNEL_LABELS: Record<Channel, string> = {
-  google: "Google Ads",
-  linkedin: "LinkedIn Ads",
   meta: "Meta Ads",
   eventos: "Eventos",
   email: "E-mail",
@@ -140,14 +138,19 @@ export function byChannel(facts: Fact[], filters: Filters) {
 }
 
 export function byCampaign(facts: Fact[], filters: Filters) {
-  const { current } = slices(facts, filters)
+  const { range, current, previous } = slices(facts, filters)
   const groups = new Map<string, Fact[]>()
   for (const row of current) {
     const group = groups.get(row.campaign)
     if (group) group.push(row)
     else groups.set(row.campaign, [row])
   }
-  return [...groups].map(([campaign, rows]) => ({ campaign, channel: rows[0].channel, ...totals(rows) }))
+  return [...groups].map(([campaign, rows]) => ({
+    campaign,
+    channel: rows[0].channel,
+    ...totals(rows),
+    previous: range.previous.length ? totals(previous.filter(row => row.campaign === campaign)) : null,
+  }))
 }
 
 const STAGES = [
@@ -181,59 +184,44 @@ const MIN_GAP = 0.1 // diferença relativa que separa sinal de ruído
 const times = (value: number) => `${fixed(value, 1)}×`
 const percentAbs = (value: number) => formatPercent(Math.abs(value))
 
-const BY_CHANNEL: Record<Channel, string> = {
-  google: "pelo Google Ads",
-  linkedin: "pelo LinkedIn Ads",
-  meta: "pelo Meta Ads",
-  eventos: "por Eventos",
-  email: "por E-mail",
-}
-const OF_CHANNEL: Record<Channel, string> = {
-  google: "do Google Ads",
-  linkedin: "do LinkedIn Ads",
-  meta: "do Meta Ads",
-  eventos: "de Eventos",
-  email: "do E-mail",
-}
-
 /** Gasto que, no custo por venda geral, já teria rendido ao menos 2 vendas: dá para julgar mesmo com poucas. */
 const spentEnough = (spend: number, overallCostPerSale: number) => spend >= overallCostPerSale * 2.5
 
-/** 1. Custo por venda entre canais (ou do canal filtrado contra o geral). */
-function efficiencyInsight(facts: Fact[], filters: Filters): Insight | null {
-  const channels = byChannel(facts, filters)
-  const all = summarize(facts, { ...filters, channel: "todos" }).current
-  const overall = all.costPerSale
+const score = (item: Totals) => item.costPerSale ?? Number.POSITIVE_INFINITY
+
+/** Com um só canal pago, a verba se move entre campanhas da Meta. */
+function metaInsight(facts: Fact[], filters: Filters): Insight | null {
+  const meta = { ...filters, channel: "meta" as const }
+  const overall = summarize(facts, meta).current.costPerSale
   if (overall === null) return null
-  const score = (item: Totals) => item.costPerSale ?? Number.POSITIVE_INFINITY
-
-  if (filters.channel === "todos") {
-    // E-mail atua sobre a base que já existe: não dá para escalar com verba.
-    const best = channels
-      .filter(item => item.channel !== "email" && item.sales >= MIN_SALES)
-      .sort((a, b) => score(a) - score(b))[0]
-    if (!best) return null
-    const worst = channels
-      .filter(item => item.channel !== best.channel && spentEnough(item.spend, overall))
-      .sort((a, b) => score(b) - score(a))[0]
-    if (!worst || score(worst) < score(best) * (1 + MIN_GAP)) return null
-    const move = `Teste mover 10% da verba ${OF_CHANNEL[worst.channel]} para ${best.channel === "eventos" ? "" : "o "}${best.label} e acompanhe o custo por venda.`
-    return {
-      id: "eficiencia",
-      tone: "oportunidade",
-      title:
-        worst.costPerSale === null
-          ? `Nenhuma venda ${BY_CHANNEL[worst.channel]} no período`
-          : `Uma venda ${BY_CHANNEL[worst.channel]} custa ${times(worst.costPerSale / best.costPerSale!)} a ${OF_CHANNEL[best.channel]}`,
-      detail:
-        worst.costPerSale === null
-          ? `Foram ${formatCompactBRL(worst.spend)} investidos sem venda. ${move}`
-          : `${formatCompactBRL(worst.costPerSale)} contra ${formatCompactBRL(best.costPerSale)} por venda. ${move}`,
-    }
+  const campaigns = byCampaign(facts, meta)
+  const best = campaigns.filter(item => item.sales >= MIN_SALES).sort((a, b) => score(a) - score(b))[0]
+  if (!best) return null
+  const worst = campaigns
+    .filter(item => item.campaign !== best.campaign && spentEnough(item.spend, overall))
+    .sort((a, b) => score(b) - score(a))[0]
+  if (!worst || score(worst) < score(best) * (1 + MIN_GAP)) return null
+  const move = `Teste mover 10% da verba de uma para a outra, ambas na Meta, acompanhando a saturação do público.`
+  return {
+    id: "eficiencia",
+    tone: "oportunidade",
+    title:
+      worst.costPerSale === null
+        ? `Nenhuma venda por “${worst.campaign}” no período`
+        : `Uma venda por “${worst.campaign}” custa ${times(worst.costPerSale / best.costPerSale!)} a de “${best.campaign}”`,
+    detail:
+      worst.costPerSale === null
+        ? `Foram ${formatCompactBRL(worst.spend)} investidos sem venda. ${move}`
+        : `${formatCompactBRL(worst.costPerSale)} contra ${formatCompactBRL(best.costPerSale)} por venda. ${move}`,
   }
+}
 
-  const own = channels.find(item => item.channel === filters.channel)!
-  if (own.costPerSale === null || (own.sales < MIN_SALES && !spentEnough(own.spend, overall))) return null
+/** 1. Custo por venda: campanhas da Meta entre si; Eventos e E-mail filtrados, contra o geral. */
+function efficiencyInsight(facts: Fact[], filters: Filters): Insight | null {
+  if (filters.channel === "todos" || filters.channel === "meta") return metaInsight(facts, filters)
+  const own = byChannel(facts, filters).find(item => item.channel === filters.channel)!
+  const overall = summarize(facts, { ...filters, channel: "todos" }).current.costPerSale
+  if (overall === null || own.costPerSale === null || (own.sales < MIN_SALES && !spentEnough(own.spend, overall))) return null
   const gap = own.costPerSale / overall - 1
   const numbers = `${formatCompactBRL(own.costPerSale)} contra ${formatCompactBRL(overall)} no geral.`
   if (Math.abs(gap) < MIN_GAP) {
@@ -246,8 +234,8 @@ function efficiencyInsight(facts: Fact[], filters: Filters): Insight | null {
         ? "O E-mail fala com a base que já existe e não escala com verba: cuide de segmentação e frequência."
         : "Revise segmentação, assunto e frequência antes dos próximos envios."
       : good
-        ? "Há espaço para testar mais verba, acompanhando a saturação."
-        : "Revise segmentação e oferta antes de aumentar a verba."
+        ? "Há espaço para testar mais verba, acompanhando o retorno de cada edição."
+        : "Revise formato e público antes de aumentar a verba."
   return {
     id: "eficiencia",
     tone: good ? "positivo" : "atencao",
@@ -257,7 +245,7 @@ function efficiencyInsight(facts: Fact[], filters: Filters): Insight | null {
 }
 
 const COST_ACTIONS = {
-  ads: "Revise lances, públicos e criativos das campanhas de anúncios mais caras.",
+  ads: "Revise públicos e criativos das campanhas mais caras da Meta.",
   email: "Revise segmentação, assunto e frequência dos envios.",
 }
 
@@ -272,17 +260,17 @@ function costInsight(facts: Fact[], filters: Filters): Insight | null {
   const change = delta(current.cpl, previous?.cpl)
   if (change === null || current.leads < MIN_COMPARE_LEADS || previous!.leads < MIN_COMPARE_LEADS) return null
   const scope = filters.channel === "todos" ? " (sem Eventos)" : ""
-  const rising = byChannel(continuous, filters)
+  const rising = byCampaign(continuous, filters)
     .filter(item => item.leads >= MIN_COMPARE_LEADS && (item.previous?.leads ?? 0) >= MIN_COMPARE_LEADS)
-    .map(item => ({ channel: item.channel, label: item.label, change: delta(item.cpl, item.previous?.cpl)! }))
+    .map(item => ({ channel: item.channel, campaign: item.campaign, change: delta(item.cpl, item.previous?.cpl)! }))
     .sort((a, b) => b.change - a.change)[0]
-  // Um canal disparando importa mesmo quando a média está estável ou caindo.
-  if (filters.channel === "todos" && rising && rising.change >= 0.15) {
+  // Uma campanha disparando importa mesmo quando a média está estável ou caindo.
+  if (rising && rising.change >= 0.15) {
     return {
       id: "custo",
       tone: "atencao",
-      title: `Custo por lead de ${rising.label} subiu ${percentAbs(rising.change)}`,
-      detail: `No conjunto dos canais${scope} a variação foi de ${change > 0 ? "+" : "−"}${percentAbs(change)}. ${rising.channel === "email" ? COST_ACTIONS.email : `Renove criativos e públicos de ${rising.label} antes de investir mais.`}`,
+      title: `Custo por lead de “${rising.campaign}” subiu ${percentAbs(rising.change)}`,
+      detail: `No total do recorte${scope} a variação foi de ${change > 0 ? "+" : "−"}${percentAbs(change)}. ${rising.channel === "email" ? COST_ACTIONS.email : "Renove criativos e públicos dessa campanha antes de investir mais."}`,
     }
   }
   if (Math.abs(change) < 0.05) return null
@@ -368,11 +356,12 @@ function regionInsight(facts: Fact[], filters: Filters): Insight | null {
 }
 
 /** 5. Campanha com custo por venda muito acima do recorte. */
-function campaignInsight(facts: Fact[], filters: Filters): Insight | null {
+function campaignInsight(facts: Fact[], filters: Filters, found: Insight[]): Insight | null {
   const overall = summarize(facts, filters).current.costPerSale
   if (overall === null) return null
   const worst = byCampaign(facts, filters)
-    .filter(item => spentEnough(item.spend, overall))
+    // Não repete a campanha que outra leitura já apontou.
+    .filter(item => spentEnough(item.spend, overall) && !found.some(other => other.title.includes(`“${item.campaign}”`)))
     .map(item => ({ ...item, score: item.costPerSale ?? Number.POSITIVE_INFINITY }))
     .sort((a, b) => b.score - a.score)[0]
   if (!worst || worst.score < overall * 1.4) return null
@@ -416,7 +405,7 @@ export function insights(facts: Fact[], filters: Filters): Insight[] {
   const found: Insight[] = []
   // A ordem é a prioridade; a leitura genérica do funil vem depois da regional.
   for (const rule of [efficiencyInsight, costInsight, funnelDropInsight, campaignInsight, regionInsight, funnelNarrowInsight]) {
-    const item = rule(facts, filters)
+    const item = rule(facts, filters, found)
     if (item && found.length < 4 && !found.some(other => other.id === item.id)) found.push(item)
   }
   for (const extra of fallbackInsights(facts, filters)) {

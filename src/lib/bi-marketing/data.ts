@@ -19,9 +19,7 @@ const REGIONS: { name: Region; share: number; cpl: number; close: number; growth
 type ChannelProfile = { spend: number; cpl: number; qualify: number; advance: number; close: number }
 
 const CHANNELS: Record<Channel, ChannelProfile> = {
-  google: { spend: 58000, cpl: 118, qualify: 0.36, advance: 0.38, close: 0.27 },
-  linkedin: { spend: 34000, cpl: 265, qualify: 0.48, advance: 0.36, close: 0.23 },
-  meta: { spend: 30000, cpl: 72, qualify: 0.21, advance: 0.28, close: 0.22 },
+  meta: { spend: 100000, cpl: 88, qualify: 0.27, advance: 0.32, close: 0.24 },
   eventos: { spend: 56000, cpl: 310, qualify: 0.52, advance: 0.45, close: 0.3 },
   email: { spend: 4500, cpl: 24, qualify: 0.3, advance: 0.3, close: 0.22 },
 }
@@ -36,13 +34,13 @@ type CampaignProfile = {
 }
 
 const CAMPAIGNS: CampaignProfile[] = [
-  { name: "Busca · Soluções B2B", channel: "google", share: 0.62, cpl: 1.05, close: 1.05 },
-  { name: "Busca · Marca", channel: "google", share: 0.22, cpl: 0.68, close: 1.3 },
-  { name: "Display · Alcance amplo", channel: "google", share: 0.16, cpl: 1.55, close: 0.45 },
-  { name: "Decisores · Diretoria", channel: "linkedin", share: 0.58, cpl: 1.16, close: 1.12 },
-  { name: "Guia do setor · Material rico", channel: "linkedin", share: 0.42, cpl: 0.82, close: 0.78 },
-  { name: "Captação · Conteúdo técnico", channel: "meta", share: 0.7, cpl: 0.95, close: 0.9 },
-  { name: "Remarketing · Visitantes do site", channel: "meta", share: 0.3, cpl: 1.14, close: 1.5 },
+  { name: "Formulário instantâneo · Diagnóstico", channel: "meta", share: 0.22, cpl: 0.72, close: 0.72 },
+  { name: "WhatsApp · Fale com um consultor", channel: "meta", share: 0.18, cpl: 0.95, close: 1.3 },
+  { name: "Site · Pedido de orçamento", channel: "meta", share: 0.17, cpl: 1.3, close: 1.55 },
+  { name: "Remarketing · Visitantes do site", channel: "meta", share: 0.1, cpl: 1.05, close: 1.8 },
+  { name: "Público semelhante · Base de clientes", channel: "meta", share: 0.14, cpl: 0.9, close: 1.05 },
+  { name: "Conteúdo técnico · Guia do setor", channel: "meta", share: 0.11, cpl: 0.8, close: 0.7 },
+  { name: "Alcance amplo · Reconhecimento", channel: "meta", share: 0.08, cpl: 1.45, close: 0.65 },
   { name: "Newsletter mensal", channel: "email", share: 0.55, cpl: 0.9, close: 1.15 },
   { name: "Nutrição · Base inativa", channel: "email", share: 0.45, cpl: 1.15, close: 0.75 },
   { name: "Encontro de Negócios", channel: "eventos", share: 1.05, cpl: 0.94, close: 1.15, months: [3, 8, 11] },
@@ -81,8 +79,8 @@ function buildFacts(): Fact[] {
 
         const channel = CHANNELS[campaign.channel]
         let cpl = channel.cpl * campaign.cpl * region.cpl
-        if (campaign.channel === "google") cpl *= 1 - 0.009 * t // otimização contínua
-        if (campaign.channel === "meta" && t >= 18) cpl *= 1 + 0.085 * (t - 17) // saturação de público
+        if (campaign.channel === "meta") cpl *= 1 - 0.008 * t // otimização contínua
+        if (campaign.name.startsWith("Público semelhante") && t >= 18) cpl *= 1 + 0.085 * (t - 17) // saturação de público
 
         const season = campaign.channel === "eventos" ? 1 : SEASON[calendar - 1]
         const spend = Math.round(channel.spend * campaign.share * region.share * season * (1 + 0.009 * t) * noise(0.08))
