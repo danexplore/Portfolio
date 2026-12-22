@@ -131,7 +131,7 @@ export function TrendChart({ months }: { months: Month[] }) {
         onPointerMove={onPointer}
         onPointerDown={onPointer}
         // No toque o ponteiro "sai" ao levantar o dedo; o tooltip fica até o foco sair.
-        onPointerLeave={event => { if (event.pointerType === "mouse") setSelected(null) }}
+        onPointerCancel={() => setSelected(null)} onPointerLeave={event => { if (event.pointerType === "mouse") setSelected(null) }}
         onKeyDown={onKey}
         onBlur={() => setSelected(null)}
       >
