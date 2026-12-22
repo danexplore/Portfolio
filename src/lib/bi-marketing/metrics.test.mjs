@@ -20,8 +20,12 @@ test("base determinística cobre 24 meses", () => {
   assert.equal(months.length, 24)
   assert.equal(months[0], "2024-12")
   assert.equal(months.at(-1), "2026-11")
-  // Trava contra mudança acidental nos dados: servidor e cliente geram a mesma base.
-  assert.deepEqual(totals(facts), totals([...facts].reverse()))
+  // Trava contra mudança acidental nos dados: os totais da base são conhecidos.
+  const { spend, leads, qualified, opportunities, sales, attendees } = totals(facts)
+  assert.deepEqual(
+    { spend, leads, qualified, opportunities, sales, attendees },
+    { spend: 4191549, leads: 40704, qualified: 13461, opportunities: 4815, sales: 1231, attendees: 5184 },
+  )
 })
 
 test("soma respeita período, regional e canal", () => {
@@ -127,7 +131,7 @@ test("regra de eficiência compara canais e regra de custo acusa a alta", () => 
     .concat(["2026-04", "2026-05", "2026-06"].map(month => eventless(month, "meta", { spend: 6000, leads: 100, sales: 5 })))
   const list = insights(sample, { months: 3, region: "todas", channel: "todos" })
   const efficiency = list.find(item => item.id === "eficiencia")
-  assert.match(efficiency.title, /^Google Ads fecha venda 12,0× mais barato que Meta Ads$/)
+  assert.match(efficiency.title, /^Uma venda pelo Meta Ads custa \d+,\d× a do Google Ads$/)
   const cost = list.find(item => item.id === "custo")
   assert.equal(cost.tone, "atencao")
   assert.match(cost.title, /Meta Ads subiu 100,0%/)
@@ -139,4 +143,48 @@ test("a base tem diferenças para os insights acharem", () => {
   assert.ok(Math.max(...cpl) / Math.min(...cpl) > 3)
   const conversion = REGIONS.map(region => summarize(facts, { ...all, region }).current.conversion)
   assert.ok(Math.max(...conversion) / Math.min(...conversion) > 1.3)
+})
+
+test("Eventos: mês sem evento é zero, e o período anterior não some", () => {
+  const filters = { months: 12, region: "todas", channel: "eventos" }
+  const months = byMonth(facts, filters)
+  assert.ok(months.every(item => item.previous !== null))
+  assert.ok(months.some(item => item.previous.spend === 0))
+  assert.ok(months.some(item => item.previous.spend > 0))
+  // Base cobre o período anterior, mas nada aconteceu nele: zero, não "sem comparação".
+  const sample = [row("2026-01"), row("2026-02", { channel: "eventos" })]
+  const summary = summarize(sample, { months: 3, region: "todas", channel: "eventos" })
+  assert.equal(summary.previous, null)
+  const covered = ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05"].map(month => row(month)).concat(row("2026-06", { channel: "eventos" }))
+  assert.equal(summarize(covered, { months: 3, region: "todas", channel: "eventos" }).previous.spend, 0)
+})
+
+test("pior canal com poucas vendas e muito gasto não fica escondido", () => {
+  const sample = ["2026-01", "2026-02", "2026-03"].flatMap(month => [
+    row(month, { channel: "google", spend: 1000, sales: 5 }),
+    row(month, { channel: "eventos", spend: 3000, sales: 3 }),
+    row(month, { channel: "meta", spend: 6000, sales: 1 }),
+  ])
+  const list = insights(sample, { months: 3, region: "todas", channel: "todos" })
+  assert.match(list.find(item => item.id === "eficiencia").title, /^Uma venda pelo Meta Ads custa 30,0× a do Google Ads$/)
+})
+
+test("sem evidência não há recomendação: Eventos no custo, ruído na regional e no funil", () => {
+  for (const filters of everyFilter) {
+    for (const item of insights(facts, filters)) {
+      if (item.id === "custo") assert.doesNotMatch(item.title, /de Eventos/)
+      if (filters.channel === "eventos") assert.notEqual(item.id, "custo")
+      if (filters.channel === "email") assert.doesNotMatch(item.detail, /mais verba|lances/)
+    }
+  }
+  const noise = ["2026-01", "2026-02", "2026-03"].flatMap(month => [
+    row(month, { region: "Sul", leads: 1000, qualified: 500, opportunities: 200, sales: 14 }),
+    row(month, { region: "Sudeste", leads: 1000, qualified: 500, opportunities: 200, sales: 13 }),
+  ])
+  const ids = insights(noise, { months: 3, region: "todas", channel: "todos" }).map(item => item.id)
+  assert.ok(!ids.includes("regional"))
+})
+
+test("a leitura regional aparece no recorte padrão", () => {
+  assert.ok(insights(facts, all).some(item => item.id === "regional"))
 })

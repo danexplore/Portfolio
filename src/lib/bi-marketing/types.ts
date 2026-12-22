@@ -43,7 +43,7 @@ export type Summary = {
 
 export type Insight = {
   id: "eficiencia" | "custo" | "funil" | "regional" | "campanha" | "lider" | "volume"
-  tone: "positivo" | "atencao" | "oportunidade"
+  tone: "positivo" | "atencao" | "oportunidade" | "neutro"
   title: string
   detail: string
 }

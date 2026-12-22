@@ -2,7 +2,7 @@
 
 import { ArrowLeft, Info } from "lucide-react"
 import Link from "next/link"
-import { useMemo, useState } from "react"
+import { useMemo, useRef, useState } from "react"
 import { facts } from "@/lib/bi-marketing/data"
 import {
   CHANNELS, CHANNEL_LABELS, REGIONS, byCampaign, byChannel, byMonth, formatMonth, funnel, insights, summarize,
@@ -23,6 +23,7 @@ const range = (months: string[]) => (months.length ? `${formatMonth(months[0])} 
 
 export function Dashboard() {
   const [filters, setFilters] = useState<Filters>(INITIAL)
+  const firstFilter = useRef<HTMLInputElement>(null)
   const view = useMemo(
     () => ({
       summary: summarize(facts, filters),
@@ -36,6 +37,11 @@ export function Dashboard() {
   )
   const { summary } = view
   const changed = filters.months !== INITIAL.months || filters.region !== INITIAL.region || filters.channel !== INITIAL.channel
+  // O botão some ao limpar; o foco vai para o primeiro filtro em vez de se perder.
+  const reset = () => {
+    setFilters(INITIAL)
+    firstFilter.current?.focus()
+  }
   const update = (patch: Partial<Filters>) => setFilters(current => ({ ...current, ...patch }))
   const scope = [
     filters.region === "todas" ? "todas as regionais" : filters.region,
@@ -67,7 +73,7 @@ export function Dashboard() {
             <div>
               {PERIODS.map(months => (
                 <label key={months}>
-                  <input type="radio" name="periodo" checked={filters.months === months} onChange={() => update({ months })} />
+                  <input ref={months === PERIODS[0] ? firstFilter : undefined} type="radio" name="periodo" checked={filters.months === months} onChange={() => update({ months })} />
                   <span>{months} meses</span>
                 </label>
               ))}
@@ -87,7 +93,7 @@ export function Dashboard() {
               {CHANNELS.map(channel => <option key={channel} value={channel}>{CHANNEL_LABELS[channel]}</option>)}
             </select>
           </label>
-          {changed ? <button type="button" className={styles.reset} onClick={() => setFilters(INITIAL)}>Limpar filtros</button> : null}
+          {changed ? <button type="button" className={styles.reset} onClick={reset}>Limpar filtros</button> : null}
         </div>
 
         <p className={styles.scope} role="status">
@@ -98,8 +104,8 @@ export function Dashboard() {
         {summary.isEmpty ? (
           <section className={`${styles.panel} ${styles.empty}`}>
             <h2>Sem dados neste recorte</h2>
-            <p>Não houve ações de {scope} entre {range(summary.currentMonths)}. Amplie o período ou troque a regional e o canal.</p>
-            <button type="button" className={styles.reset} onClick={() => setFilters(INITIAL)}>Limpar filtros</button>
+            <p>Não há ações registradas de {range(summary.currentMonths)} neste filtro ({scope}). Amplie o período ou troque a regional e o canal.</p>
+            <button type="button" className={styles.reset} onClick={reset}>Limpar filtros</button>
           </section>
         ) : (
           <>

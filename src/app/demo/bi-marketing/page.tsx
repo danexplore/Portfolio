@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/demo/bi-marketing" },
-  openGraph: { title, description, url: "/demo/bi-marketing", type: "website" },
+  openGraph: { title, description, url: "/demo/bi-marketing", type: "website", locale: "pt_BR" },
+  twitter: { card: "summary_large_image", title, description },
 }
 
 export default function BiMarketingDemoPage() {

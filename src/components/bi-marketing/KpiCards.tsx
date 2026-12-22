@@ -41,13 +41,14 @@ function Sparkline({ values }: { values: (number | null)[] }) {
 function Change({ kpi, current, previous }: { kpi: Kpi; current: number | null; previous: number | null }) {
   const relative = delta(current, previous)
   if (relative === null || current === null || previous === null) return null
-  const tone = deltaTone(relative, kpi.better)
-  const flat = Math.abs(relative) < 0.0005
+    // "Estável" é decidido pelo que seria escrito: nada de "+0,0 p.p. · melhor".
+  const change = kpi.points ? current - previous : relative
+  const flat = formatPercent(Math.abs(change)) === "0,0%"
+  const tone = flat ? "neutral" : deltaTone(relative, kpi.better)
   const Icon = flat ? Minus : relative > 0 ? ArrowUpRight : ArrowDownRight
-  const sign = flat ? "" : relative > 0 ? "+" : "−"
-  const amount = kpi.points
-    ? `${sign}${formatPercent(Math.abs(current - previous)).replace("%", " p.p.")}`
-    : `${sign}${formatPercent(Math.abs(relative))}`
+  const sign = relative > 0 ? "+" : "−"
+  const magnitude = formatPercent(Math.abs(change))
+  const amount = flat ? "estável" : `${sign}${kpi.points ? magnitude.replace("%", " p.p.") : magnitude}`
   const verdict = tone === "good" ? "melhor" : tone === "bad" ? "pior" : null
   return (
     <p className={styles.change} data-tone={tone}>

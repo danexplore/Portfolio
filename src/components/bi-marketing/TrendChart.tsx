@@ -130,7 +130,8 @@ export function TrendChart({ months }: { months: Month[] }) {
         aria-label="Gráficos mensais de investimento e de leads, com o período anterior. Use as setas para percorrer os meses; os valores também estão na tabela abaixo."
         onPointerMove={onPointer}
         onPointerDown={onPointer}
-        onPointerLeave={() => setSelected(null)}
+        // No toque o ponteiro "sai" ao levantar o dedo; o tooltip fica até o foco sair.
+        onPointerLeave={event => { if (event.pointerType === "mouse") setSelected(null) }}
         onKeyDown={onKey}
         onBlur={() => setSelected(null)}
       >

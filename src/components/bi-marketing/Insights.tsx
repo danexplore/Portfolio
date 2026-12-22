@@ -1,4 +1,4 @@
-import { CircleAlert, Lightbulb, TrendingUp } from "lucide-react"
+import { CircleAlert, Info, Lightbulb, TrendingUp } from "lucide-react"
 import type { Insight } from "@/lib/bi-marketing/types"
 import styles from "./dashboard.module.css"
 
@@ -6,6 +6,7 @@ const TONES = {
   positivo: { label: "Funcionando", Icon: TrendingUp },
   atencao: { label: "Atenção", Icon: CircleAlert },
   oportunidade: { label: "Oportunidade", Icon: Lightbulb },
+  neutro: { label: "Panorama", Icon: Info },
 }
 
 export function Insights({ items }: { items: Insight[] }) {
