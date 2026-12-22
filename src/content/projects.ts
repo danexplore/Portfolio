@@ -49,7 +49,7 @@ export const featuredProjects: FeaturedProject[] = [
       { value: "1", label: "funil único para marketing e vendas" },
     ],
     stack: ["Python", "Pandas", "Streamlit", "SQL", "PostgreSQL", "Supabase", "Kommo CRM"],
-    links: [{ label: "Kommo-Back", href: "https://github.com/danexplore/Kommo-Back" }],
+    links: [],
     images: [],
   },
   {
@@ -117,9 +117,7 @@ export const featuredProjects: FeaturedProject[] = [
       { value: "2", label: "bancos integrados em tempo real" },
     ],
     stack: ["Python", "SQL", "n8n", "PostgreSQL", "MySQL", "React", "TypeScript", "Power BI"],
-    links: [
-      { label: "Kommo-Back", href: "https://github.com/danexplore/Kommo-Back" },
-    ],
+    links: [],
     images: [
       { src: "/images/projetos/ecosys/Dashboard_Gestor.png", alt: "Tela inicial do sistema de gestão interno" },
       { src: "/images/projetos/ecosys/Estoque_dash.png", alt: "Dashboard de estoque" },
@@ -187,7 +185,7 @@ export const repositories: Repository[] = [
     description:
       "Painel do funil comercial com dados do CRM Kommo: leads, demonstrações, no-show, conversão por campanha e produtividade.",
     tags: ["Python", "Streamlit", "Pandas", "CRM", "Dashboard"],
-    github: "https://github.com/danexplore/Kommo-Back",
+    github: null,
   },
   {
     title: "JiraSQL",
