@@ -62,7 +62,7 @@ export const experiences: Experience[] = [
     role: "Jovem Aprendiz",
     period: "ago 2022 · jun 2024",
     bullets: [
-      "Automatizei e-mails marketing via VBA, web scraping para prospecção de leads e relatórios em Excel com Python, além do apoio administrativo.",
+      "Automatizei e-mails de marketing via VBA, web scraping para prospecção de leads e relatórios em Excel com Python, além do apoio administrativo.",
     ],
     stack: ["Python", "VBA", "Excel"],
   },

@@ -172,7 +172,7 @@ export const repositories: Repository[] = [
   {
     title: "ecosysMS-Back",
     description:
-      "API REST em Python para gestão de clientes: calcula Health Scores, KPIs e métricas de negócio consultando PostgreSQL e MySQL.",
+      "API REST em Python para gestão de clientes: KPIs e métricas de negócio com PostgreSQL e MySQL, e o cálculo do Health Score na versão original.",
     tags: ["Python", "FastAPI", "PostgreSQL", "MySQL", "ETL"],
     github: null,
   },

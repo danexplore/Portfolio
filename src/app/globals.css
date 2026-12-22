@@ -487,3 +487,11 @@ html[data-effects="paused"] :is(.button-primary, .button-text, .header-resume, .
 @media (prefers-reduced-motion: reduce) {
   :is(.button-primary, .button-text, .header-resume, .copy-email, .contact-links a, .repository-card, .skill-group > svg, .skill-group li, .impact-grid dd, .wordmark .brand-symbol) { transform: none !important; }
 }
+
+@media (max-width: 599px) {
+  .bi-visual { inset: 26px 20px 0; padding: 16px 14px 0; }
+  .bi-visual-kpis { gap: 6px; padding-right: 0; margin-top: 30px; }
+  .bi-visual-kpis span { padding: 8px; }
+  .bi-visual-kpis i { font-size: 8px; }
+  .funnel-visual { padding-inline: 32px; }
+}
