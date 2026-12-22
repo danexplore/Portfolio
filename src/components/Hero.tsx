@@ -13,12 +13,12 @@ export function Hero() {
       <div className="hero-grid" aria-hidden="true" />
       <div className="site-container hero-layout">
         <div className="hero-copy">
-          <div className="hero-introduction hero-enter"><span className="status-dot" /><span>{site.role} na <strong>{site.company}</strong></span></div>
+          <div className="hero-introduction hero-enter"><span className="status-dot" /><span><strong>{site.role}</strong> para marketing e vendas</span></div>
           <h1 className="hero-name hero-enter">Daniel<br />Moreira<span className="name-period">.</span><span className="sr-only"> Batista</span></h1>
-          <p className="hero-statement hero-enter">Transformo dados e ideias<br className="hidden sm:block" /> em software que acontece.</p>
-          <p className="hero-description hero-enter">Full stack, integrações e inteligência artificial.<br />Do primeiro insight ao produto em produção.</p>
+          <p className="hero-statement hero-enter">Transformo dados dispersos<br className="hidden sm:block" /> em decisões de negócio.</p>
+          <p className="hero-description hero-enter">Campanhas, funil e resultados em um só lugar.<br />Do dado bruto ao dashboard e ao insight.</p>
           <div className="hero-actions hero-enter">
-            <Link href="/#destaques" className="button-primary">Explorar projetos <ArrowDown size={17} /></Link>
+            <Link href="/demo/bi-marketing" className="button-primary">Abrir painel de BI <ArrowUpRight size={17} /></Link>
             <a href={site.github} target="_blank" rel="noreferrer" className="button-text"><GithubIcon className="h-4 w-4" /> GitHub <ArrowUpRight size={14} /></a>
           </div>
         </div>

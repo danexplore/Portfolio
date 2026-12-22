@@ -1,8 +1,8 @@
 export const site = {
   name: "Daniel Moreira Batista",
   shortName: "Daniel Moreira",
-  role: "Desenvolvedor com IA",
-  company: "Octalab",
+  role: "Analista de Dados e BI",
+  company: "TRUST",
   location: "Brasília, DF",
   url: "https://portfolio-daniel-moreira.vercel.app",
   email: "danielbatistamor@gmail.com",
@@ -10,18 +10,16 @@ export const site = {
   githubHandle: "danexplore",
   linkedin: "https://www.linkedin.com/in/daniel-moreira-87b9b42ba/",
   resumePath: "/curriculo-daniel-moreira.pdf",
-  headline: "Construo software em produção com dados confiáveis por trás.",
+  headline: "Transformo dados dispersos em decisões de negócio.",
   description:
-    "Desenvolvedor com IA na Octalab e ex-analista de dados. Next.js, TypeScript, Supabase, integração com a plataforma Meta, ETL com SQL, Python e n8n.",
-  intro:
-    "Desenvolvo produtos SaaS full stack com agentes de IA integrados ao processo de engenharia, do planejamento da tarefa ao PR. Antes disso, passei mais de dois anos estruturando dados: ETL, Data Warehouse, KPIs executivos e dashboards em ambiente de startup.",
+    "Analista de Dados e BI em Brasília. Centralizo dados de marketing, vendas e operação, crio dashboards e transformo indicadores em decisões. SQL, Python, Power BI, ETL e Marketing API.",
   about: [
-    "Na Octalab, implemento funcionalidades de ponta a ponta com Next.js, TypeScript e Supabase, e sou responsável pela integração com a plataforma Meta: WhatsApp Cloud API, Instagram, Marketing API e o processo de App Review para aprovação dos apps em produção.",
-    "Venho da área de dados. Na ecosys AUTO, estruturei o Data Warehouse, os pipelines de ETL e os KPIs usados em reuniões executivas, além de criar o Health Score que orienta o time de CS. O que me move é transformar uma ideia no papel em algo funcionando em produção, com dados confiáveis por trás.",
+    "Trabalho com dados de ponta a ponta: junto o que está espalhado em CRM, anúncios, financeiro e planilhas, organizo em um modelo confiável e entrego dashboards que respondem às perguntas do negócio. Na ecosys AUTO, estruturei o Data Warehouse, os KPIs das reuniões executivas, o funil de vendas e o painel que mostrava quais campanhas geravam vendas.",
+    "Também sou desenvolvedor, e isso muda o resultado: quando falta uma integração, eu construo. Na Octalab, conectei a Marketing API, o WhatsApp e o Instagram a um produto SaaS. O número certo chega sozinho ao painel, sem depender de alguém copiar e colar.",
   ],
   facts: [
     { value: 2, suffix: "+", label: "anos em dados" },
-    { value: 3, suffix: "", label: "empresas" },
+    { value: 4, suffix: "", label: "empresas" },
     { value: 70, suffix: "%", label: "eficiência operacional no ERP" },
     { value: 80, suffix: "%", label: "menos erros manuais" },
   ],
