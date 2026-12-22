@@ -5,27 +5,27 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: "Dados",
-    skills: ["SQL", "PostgreSQL", "MySQL", "Modelagem e Data Warehouse", "ETL/ELT", "Power BI", "Pandas", "Excel"],
+    title: "Dados e BI",
+    skills: ["SQL", "Power BI", "Dashboards web", "KPIs e funil", "Modelagem e Data Warehouse", "PostgreSQL", "MySQL", "Excel"],
   },
   {
-    title: "Backend e APIs",
-    skills: ["Python", "FastAPI", "APIs REST", "Route Handlers (Next.js)", "Redis", "Elasticsearch"],
+    title: "ETL e análise",
+    skills: ["Python", "Pandas", "Streamlit", "n8n", "ETL/ELT", "Web scraping", "Elasticsearch"],
   },
   {
-    title: "Frontend",
-    skills: ["TypeScript", "React", "Next.js", "Tailwind CSS", "shadcn/ui"],
+    title: "Marketing e CRM",
+    skills: ["Marketing API (Meta Ads)", "Campanhas e UTMs", "Kommo CRM", "Disparos por WhatsApp", "WhatsApp Cloud API", "Instagram API", "Pipefy", "Jira"],
   },
   {
     title: "IA e agentes",
-    skills: ["Claude Code", "Codex", "MCP", "LLMs", "Whisper", "Embeddings e NLP", "Lovable", "v0.dev"],
+    skills: ["Agentes de atendimento", "LLMs", "Claude Code", "Codex", "MCP", "Embeddings e NLP", "Whisper", "Lovable", "v0.dev"],
   },
   {
-    title: "Integrações",
-    skills: ["Meta Graph API", "WhatsApp Cloud API", "Instagram API", "Marketing API (Ads)", "App Review", "n8n", "Pipefy", "Kommo CRM", "Jira"],
+    title: "APIs e integrações",
+    skills: ["FastAPI", "APIs REST", "Webhooks", "Meta Graph API", "Redis"],
   },
   {
-    title: "Infra e entrega",
-    skills: ["Supabase (Auth, RLS, migrations)", "Vercel", "Git", "GitHub Actions", "CI/CD"],
+    title: "Produto e entrega",
+    skills: ["TypeScript", "React", "Next.js", "Supabase", "Vercel", "Git", "GitHub Actions", "CI/CD"],
   },
 ]

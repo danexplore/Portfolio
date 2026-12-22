@@ -54,15 +54,15 @@ const personJsonLd = {
     addressCountry: "BR",
   },
   knowsAbout: [
-    "TypeScript",
-    "Next.js",
-    "Supabase",
-    "Meta Graph API",
+    "Business Intelligence",
+    "Análise de dados",
+    "Dashboards",
     "SQL",
     "Python",
-    "ETL",
     "Power BI",
-    "Inteligência Artificial",
+    "ETL",
+    "Data Warehouse",
+    "Marketing API",
   ],
 }
 

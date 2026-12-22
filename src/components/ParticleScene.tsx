@@ -167,7 +167,7 @@ export function ParticleScene() {
     <div ref={sceneRef} className="particle-scene">
       <div className="scene-orbit scene-orbit-outer" aria-hidden="true" />
       <div className="scene-orbit scene-orbit-inner" aria-hidden="true" />
-      <span className="scene-coordinate" aria-hidden="true">ideia → código → produção</span>
+      <span className="scene-coordinate" aria-hidden="true">dado → análise → decisão</span>
       <canvas ref={canvasRef} className="particle-canvas" aria-hidden="true" />
       <div className="scene-controls">
         <span className="scene-interaction-hint"><MousePointer2 size={12} /><span className="hint-mouse">Explore com o mouse</span><span className="hint-touch">Explore ao rolar</span></span>

@@ -10,8 +10,9 @@ import { Tag } from "./Tag"
 
 const filters = [
   { label: "Todos", tags: [] as string[] },
+  { label: "Dados e dashboards", tags: ["SQL", "ETL", "Pandas", "Dashboard"] },
+  { label: "APIs", tags: ["FastAPI"] },
   { label: "Frontend", tags: ["React", "TypeScript"] },
-  { label: "Backend & dados", tags: ["FastAPI", "SQL", "ETL"] },
   { label: "Inteligência artificial", tags: ["IA", "LLMs", "NLP", "Elasticsearch"] },
 ]
 

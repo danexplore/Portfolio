@@ -7,5 +7,5 @@ export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
 export default function Image() {
-  return new ImageResponse(<OgCard eyebrow={`${site.role} · ${site.company}`} title={site.headline} footer={site.name} />, size)
+  return new ImageResponse(<OgCard eyebrow={`${site.role} · ${site.location}`} title={site.headline} footer={site.name} />, size)
 }

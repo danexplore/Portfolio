@@ -1,8 +1,8 @@
-import { Bot, Braces, Database, Layers3, Plug, Rocket } from "lucide-react"
+import { Bot, ChartColumn, Megaphone, Plug, Rocket, Workflow } from "lucide-react"
 import { skillGroups } from "@/content/skills"
 import { Section } from "./Section"
 
-const icons = [Database, Braces, Layers3, Bot, Plug, Rocket]
+const icons = [ChartColumn, Workflow, Megaphone, Bot, Plug, Rocket]
 export function Skills() {
   return <Section id="skills" eyebrow="Meu repertório" title="A ferramenta certa para cada ideia.">
     <div className="skills-grid">{skillGroups.map((group, index) => {

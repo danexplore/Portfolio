@@ -26,10 +26,108 @@ export type Repository = {
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    slug: "painel-leads-campanhas",
+    title: "Painel de leads e campanhas",
+    company: "ecosys AUTO",
+    period: "2025 · 2026",
+    summary:
+      "Do primeiro clique à venda: um painel que uniu marketing e comercial para mostrar quais campanhas geravam leads que avançavam no funil.",
+    tags: ["Funil", "Campanhas", "UTM", "Python", "CRM"],
+    problem:
+      "Marketing e comercial olhavam para pedaços diferentes do mesmo funil. Era difícil saber quais campanhas traziam leads que viravam venda, onde as demonstrações se perdiam e quais leads estavam parados sem atualização no CRM.",
+    solution: [
+      "Dados do CRM centralizados em um painel único, com filtros por período, vendedor e pipeline.",
+      "Indicadores principais sempre comparados ao período anterior: leads, demonstrações agendadas e realizadas, no-show e vendas.",
+      "Análise por campanha, origem e mídia (UTM), com taxas de agendamento, realização, no-show, desqualificação e conversão.",
+      "Alertas por regras de negócio: campanhas com no-show ou desqualificação altos, leads sem rastreamento e demonstrações vencidas sem atualização.",
+      "Visões de produtividade: ligações efetivas, tempo por etapa do funil e melhores horários para agendar.",
+    ],
+    architecture: ["Kommo CRM", "Supabase (PostgreSQL)", "Regras e métricas (Pandas)", "Painel (Streamlit)"],
+    results: [
+      { value: "10", label: "visões, da campanha ao vendedor" },
+      { value: "3", label: "dimensões de origem (campanha, fonte e mídia)" },
+      { value: "1", label: "funil único para marketing e vendas" },
+    ],
+    stack: ["Python", "Pandas", "Streamlit", "SQL", "PostgreSQL", "Supabase", "Kommo CRM"],
+    links: [],
+    images: [],
+  },
+  {
+    slug: "health-score-rfm",
+    title: "Health Score de clientes",
+    company: "ecosys AUTO",
+    period: "2025 · 2026",
+    summary:
+      "Uma nota única por cliente, inspirada no modelo RFM, para o time de CS saber quem estava bem, quem estava em risco e por onde começar.",
+    tags: ["Segmentação", "Churn", "SQL", "RFM", "Python"],
+    problem:
+      "Uma startup em crescimento precisava saber quais clientes usavam o sistema de verdade e quais estavam prestes a cancelar. O acompanhamento era manual, espalhado em planilhas e no CRM, e o time de CS não tinha um critério único para priorizar quem atender.",
+    solution: [
+      "Adaptação das ideias de recência e frequência do RFM ao contexto de SaaS, em quatro pilares ponderados: engajamento, estoque, CRM e adoção de funcionalidades.",
+      "Metas proporcionais ao porte de cada cliente, para comparar lojas pequenas e grandes com justiça.",
+      "Classificação automática em quatro segmentos: Campeões, Saudáveis, Normais e Críticos.",
+      "Histórico do score para acompanhar a evolução da carteira, com API em Python servindo os dados.",
+      "Painel web para CS e gestão, com distribuição por segmento, visão por responsável e lista de clientes críticos.",
+    ],
+    architecture: [
+      "Uso do sistema (MySQL)",
+      "Cálculo dos pilares (SQL)",
+      "Score e segmento (Python)",
+      "Histórico (PostgreSQL)",
+      "Painel de CS",
+    ],
+    results: [
+      { value: "4", label: "pilares de uso ponderados" },
+      { value: "4", label: "segmentos de clientes" },
+      { value: "1", label: "critério único para priorizar o atendimento" },
+    ],
+    stack: ["SQL", "Python", "FastAPI", "PostgreSQL", "MySQL", "Redis", "React"],
+    links: [],
+    images: [
+      { src: "/images/projetos/ecosys/Gestor_Clientes.png", alt: "Visão geral do Gestor de Clientes, com crescimento e churn" },
+      { src: "/images/projetos/ecosys/Clientes.png", alt: "Relatório de clientes em Power BI, com motivos de churn" },
+    ],
+  },
+  {
+    slug: "erp-data-warehouse",
+    title: "ERP interno e Data Warehouse",
+    company: "ecosys AUTO",
+    period: "2025 · 2026",
+    summary:
+      "Planilhas manuais substituídas por um sistema interno com dados em tempo real, alimentado por ETL de dois bancos e do CRM.",
+    tags: ["ETL", "Data Warehouse", "n8n", "Python", "React"],
+    problem:
+      "Operação, financeiro e comercial dependiam de planilhas atualizadas à mão, com informação divergente entre áreas e atraso para a diretoria. Cada reunião começava conferindo qual número estava certo.",
+    solution: [
+      "Modelagem de um Data Warehouse centralizando ERP, CRM, financeiro e operações para consumo analítico.",
+      "Pipelines de ETL com SQL, Python e n8n, incluindo integração com o Kommo CRM e carga contínua de dois bancos, PostgreSQL e MySQL.",
+      "Sistema de gestão interno com backend em Python e frontend em React, servindo métricas, estoque e clientes em tempo real.",
+      "Estruturação do funil de vendas e dos KPIs operacionais e financeiros usados nas reuniões executivas.",
+    ],
+    architecture: [
+      "Fontes (ERP, CRM, PostgreSQL, MySQL)",
+      "ETL (n8n + Python)",
+      "Data Warehouse",
+      "API Python",
+      "Dashboard React e Power BI",
+    ],
+    results: [
+      { value: "70%", label: "ganho de eficiência operacional" },
+      { value: "0", label: "planilhas com atualização manual" },
+      { value: "2", label: "bancos integrados em tempo real" },
+    ],
+    stack: ["Python", "SQL", "n8n", "PostgreSQL", "MySQL", "React", "TypeScript", "Power BI"],
+    links: [],
+    images: [
+      { src: "/images/projetos/ecosys/Dashboard_Gestor.png", alt: "Tela inicial do sistema de gestão interno" },
+      { src: "/images/projetos/ecosys/Estoque_dash.png", alt: "Dashboard de estoque" },
+    ],
+  },
+  {
     slug: "integracao-meta-octalab",
     title: "Integração com a plataforma Meta",
     company: "Octalab",
-    period: "2026 · atual",
+    period: "2026",
     summary:
       "WhatsApp Cloud API, Instagram e Marketing API dentro de um produto SaaS, com webhooks, permissões e apps aprovados no App Review.",
     tags: ["Meta Graph API", "WhatsApp Cloud API", "Next.js", "Supabase"],
@@ -66,105 +164,28 @@ export const featuredProjects: FeaturedProject[] = [
     links: [],
     images: [],
   },
-  {
-    slug: "health-score-rfm",
-    title: "Health Score de clientes com RFM",
-    company: "ecosys AUTO",
-    period: "2025 · 2026",
-    summary:
-      "Segmentação de clientes SaaS em Campeões, Saudáveis, Normais e Críticos para orientar retenção, ativação e uso de funcionalidades.",
-    tags: ["RFM", "Churn", "SQL", "Python", "Power BI"],
-    problem:
-      "Uma startup em crescimento precisava saber quais clientes usavam o sistema de verdade e quais estavam prestes a cancelar. O acompanhamento era manual, espalhado em planilhas e no CRM, e o time de CS não tinha um critério único para priorizar quem atender.",
-    solution: [
-      "Adaptação do modelo RFM ao contexto de SaaS: recência de acesso, frequência de uso e profundidade das funcionalidades utilizadas por cliente.",
-      "Classificação automática em quatro segmentos, Campeões, Saudáveis, Normais e Críticos, recalculada a partir do Data Warehouse.",
-      "API em Python consultando PostgreSQL e MySQL para servir os scores, KPIs e métricas de negócio.",
-      "Dashboards em Power BI e uma interface web para CS e diretoria, com a lista de clientes críticos e as funcionalidades subutilizadas por segmento.",
-    ],
-    architecture: [
-      "CRM e sistema (PostgreSQL, MySQL)",
-      "ETL (n8n + Python)",
-      "Data Warehouse",
-      "API de scores",
-      "Power BI e interface web",
-    ],
-    results: [
-      { value: "4", label: "segmentos de clientes" },
-      { value: "6", label: "KPIs executivos (Churn, Growth, LTV, MRR, NPS, Conversão)" },
-      { value: "CS ao C-level", label: "com a mesma visão em tempo real" },
-    ],
-    stack: ["SQL", "Python", "n8n", "PostgreSQL", "MySQL", "Power BI", "React"],
-    links: [
-      { label: "ecosysMS-Back", href: "https://github.com/danexplore/ecosysMS-Back" },
-      { label: "ecosys-dash-hub", href: "https://github.com/danexplore/ecosys-dash-hub" },
-    ],
-    images: [
-      { src: "/images/projetos/ecosys/Gestor_Clientes.png", alt: "Gestor de clientes com Health Score" },
-      { src: "/images/projetos/ecosys/Clientes.png", alt: "Lista de clientes por segmento" },
-    ],
-  },
-  {
-    slug: "erp-data-warehouse",
-    title: "ERP interno e Data Warehouse",
-    company: "ecosys AUTO",
-    period: "2025 · 2026",
-    summary:
-      "Planilhas manuais substituídas por um sistema interno com dados em tempo real, alimentado por ETL de dois bancos e do CRM.",
-    tags: ["ETL", "Data Warehouse", "n8n", "Python", "React"],
-    problem:
-      "Operação, financeiro e comercial dependiam de planilhas atualizadas à mão, com informação divergente entre áreas e atraso para a diretoria. Cada reunião começava conferindo qual número estava certo.",
-    solution: [
-      "Modelagem de um Data Warehouse centralizando ERP, CRM, financeiro e operações para consumo analítico.",
-      "Pipelines de ETL com SQL, Python e n8n, incluindo integração com o Kommo CRM e carga contínua de dois bancos, PostgreSQL e MySQL.",
-      "Sistema de gestão interno com backend em Python e frontend em React, servindo métricas, estoque e clientes em tempo real.",
-      "Estruturação do funil de vendas e dos KPIs operacionais e financeiros usados nas reuniões executivas.",
-    ],
-    architecture: [
-      "Fontes (ERP, CRM, PostgreSQL, MySQL)",
-      "ETL (n8n + Python)",
-      "Data Warehouse",
-      "API Python",
-      "Dashboard React e Power BI",
-    ],
-    results: [
-      { value: "70%", label: "ganho de eficiência operacional" },
-      { value: "0", label: "planilhas com atualização manual" },
-      { value: "2", label: "bancos integrados em tempo real" },
-    ],
-    stack: ["Python", "SQL", "n8n", "PostgreSQL", "MySQL", "React", "TypeScript", "Power BI"],
-    links: [
-      { label: "ecosysMS-Back", href: "https://github.com/danexplore/ecosysMS-Back" },
-      { label: "ecosys-dash-hub", href: "https://github.com/danexplore/ecosys-dash-hub" },
-      { label: "Kommo-Back", href: "https://github.com/danexplore/Kommo-Back" },
-    ],
-    images: [
-      { src: "/images/projetos/ecosys/Dashboard_Gestor.png", alt: "Dashboard do gestor" },
-      { src: "/images/projetos/ecosys/Estoque_dash.png", alt: "Dashboard de estoque" },
-    ],
-  },
 ]
 
 export const repositories: Repository[] = [
   {
     title: "ecosysMS-Back",
     description:
-      "API REST em Python para gestão de clientes: calcula Health Scores, KPIs e métricas de negócio consultando PostgreSQL e MySQL.",
+      "API REST em Python para gestão de clientes: KPIs e métricas de negócio com PostgreSQL e MySQL, e o cálculo do Health Score na versão original.",
     tags: ["Python", "FastAPI", "PostgreSQL", "MySQL", "ETL"],
-    github: "https://github.com/danexplore/ecosysMS-Back",
+    github: null,
   },
   {
     title: "ecosys-dash-hub",
     description: "Dashboard interativo em React e TypeScript para métricas de clientes, integrado ao ecosysMS-Back.",
     tags: ["React", "TypeScript", "Dashboard"],
-    github: "https://github.com/danexplore/ecosys-dash-hub",
+    github: null,
   },
   {
     title: "Kommo-Back",
     description:
-      "Integração com o CRM Kommo: sincroniza dados entre sistemas e gera relatórios do pipeline comercial em tempo real.",
-    tags: ["Python", "FastAPI", "CRM", "API"],
-    github: "https://github.com/danexplore/Kommo-Back",
+      "Painel do funil comercial com dados do CRM Kommo: leads, demonstrações, no-show, conversão por campanha e produtividade.",
+    tags: ["Python", "Streamlit", "Pandas", "CRM", "Dashboard"],
+    github: null,
   },
   {
     title: "JiraSQL",
@@ -183,7 +204,7 @@ export const repositories: Repository[] = [
     title: "Novos-Projetos",
     description: "Interface para análise de propostas de novos cursos, integrada ao banco de dados do setor.",
     tags: ["React", "TypeScript", "v0.dev"],
-    github: "https://github.com/alexicm/Novos-Projetos",
+    github: null,
   },
   {
     title: "API Verificadora de Similaridade",
@@ -195,7 +216,7 @@ export const repositories: Repository[] = [
     title: "Pesquisa-Similaridade-Uny",
     description: "Interface do sistema de recomendação de cursos por similaridade, com avaliação assistida por IA.",
     tags: ["Python", "Elasticsearch", "IA"],
-    github: "https://github.com/alexicm/Pesquisa-Similaridade-Uny",
+    github: null,
   },
   {
     title: "ecosys-lp",
